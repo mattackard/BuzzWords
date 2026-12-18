@@ -86,7 +86,7 @@ const Typed = styled.p`
 
 class FullscreenHeader extends Component {
 	componentDidMount() {
-		new TypeIt("#type-me", {
+		this.typewriter = new TypeIt("#type-me", {
 			lifeLike: true,
 			loop: true,
 		})
@@ -107,10 +107,9 @@ class FullscreenHeader extends Component {
 			.go();
 	}
 
-	isInView = () => {
-		console.log(this);
-		console.log(this.getBoundingClientRect().top);
-	};
+	componentWillUnmount() {
+		this.typewriter.destroy();
+	}
 
 	render() {
 		return (
@@ -121,7 +120,7 @@ class FullscreenHeader extends Component {
 					muted
 					loop
 				/>
-				<LogoBold id="header" onscroll={() => this.isInView}>
+				<LogoBold id="header">
 					Buzz
 				</LogoBold>
 				<LogoThin>Co</LogoThin>

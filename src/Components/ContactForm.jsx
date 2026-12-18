@@ -1,7 +1,7 @@
 import React, { Component } from "react";
 import styled from "styled-components";
 import { device } from "../Breakpoints";
-import * as emailjs from "emailjs-com";
+import emailjs from "@emailjs/browser";
 
 const backgroundColor = "rgb(210,210,210)";
 
@@ -102,7 +102,7 @@ class ContactForm extends Component {
 					subject,
 					messageContent,
 				},
-				userID
+				{ publicKey: userID }
 			)
 			.then(res => {
 				this.setState({
@@ -119,10 +119,10 @@ class ContactForm extends Component {
 		event.preventDefault();
 
 		this.sendEmail(
-			process.env.REACT_APP_EMAILJS_TEMPLATEID,
+			import.meta.env.VITE_EMAILJS_TEMPLATEID,
 			this.state.subject,
 			this.state.content,
-			process.env.REACT_APP_EMAILJS_USERID
+			import.meta.env.VITE_EMAILJS_USERID
 		);
 	};
 
